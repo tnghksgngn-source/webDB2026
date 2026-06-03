@@ -1,0 +1,33 @@
+<h2 style="text-align: center; margin-bottom: 20px;">cartView.ejs</h2>
+
+<table class="table table-bordered" style="text-align: center; vertical-align: middle;">
+    <thead class="table-primary">
+        <tr>
+            <th>loginid</th>
+            <th>고객명</th>
+            <th>상품id</th>
+            <th>상품명</th>
+            <th>일자</th>
+            <th colspan="2">관리</th> 
+        </tr>
+    </thead>
+    <tbody>
+        <% if (carts.length === 0) { %>
+            <tr><td colspan="7">장바구니 데이터가 없습니다.</td></tr>
+        <% } else { %>
+            <% for(let i=0; i<carts.length; i++) { 
+                let c = carts[i];
+            %>
+            <tr>
+                <td><%= c.loginid %></td>
+                <td><%= c.customer_name %></td>
+                <td><%= c.prod_id %></td>
+                <td><%= c.product_name %></td>
+                <td><%= c.date %></td>
+                <td><a href="/cartupdate/<%= c.cart_id %>" style="text-decoration: none;">수정</a></td>
+                <td><a href="/cartdelete/<%= c.cart_id %>" onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false;" style="text-decoration: none;">삭제</a></td>
+            </tr>
+            <% } %>
+        <% } %>
+    </tbody>
+</table>

@@ -1,0 +1,31 @@
+<div class="container" style="max-width: 900px; margin-top: 20px;">
+    <h2 style="text-align: center; margin-bottom: 30px;">tableManage.ejs</h2>
+
+    <table class="table table-bordered table-hover" style="text-align: center; vertical-align: middle;">
+        <thead class="table-primary">
+            <tr>
+                <th style="width: 30%;">테이블 명</th>
+                <th style="width: 70%;">테이블 설명</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <% if (tables && tables.length > 0) { %>
+                <% for(let i = 0; i < tables.length; i++) { %>
+                    <tr>
+                        <td>
+                            <a href="/table/view/<%= tables[i].table_name %>" style="text-decoration: none; font-weight: 500;">
+                                <%= tables[i].table_name %>
+                            </a>
+                        </td>
+                        <td><%= tables[i].table_comment %></td>
+                    </tr>
+                <% } %>
+            <% } else { %>
+                <tr>
+                    <td colspan="2">조회된 테이블 메타데이터가 없습니다.</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>

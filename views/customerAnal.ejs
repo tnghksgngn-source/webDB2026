@@ -1,0 +1,43 @@
+<div class="container">
+    <h2>지역별 고객 분포 </h2>
+
+    <% var i = 0;
+       while(i < percentage.length) { %>
+        <input type="hidden" value="<%=percentage[i].rate%>" class="data" name="rate">
+        <input type="hidden" value="<%=percentage[i].address%>" class="address" name="address">
+    <% i += 1 } %>
+    
+    <canvas id="graph" width="500" height="500" style="background-color: aliceblue"></canvas>
+
+    <script>
+        // 숨겨둔 input 태그들에서 데이터를 가져옵니다
+        let data = document.getElementsByClassName("data");
+        let address = document.getElementsByClassName("address");
+        let colors = ["blue", "magenta", "green", "yellow", "red", "black", "white"];
+        let canvas = document.getElementById("graph");
+        let context = canvas.getContext("2d");
+
+        // 1. 왼쪽 위에 텍스트(범례) 그리기
+        for(let i = 0; i < data.length; i++){
+            context.font = "20px malgun gothic";
+            context.fillStyle = colors[i];
+            context.fillText(address[i].value + " | " + data[i].value + "%", 20, 20 + 20 * i);
+        }
+
+        // 2. 파이 차트 조각 그리기 (Math.PI 활용)
+        let angle = 0;
+        for(let i = 0; i < data.length; i++){
+            context.fillStyle = colors[i];
+            context.beginPath();
+            context.moveTo(250, 250); // 원의 중심점 좌표 (500x500 캔버스의 정중앙)
+            
+            // 호(arc) 그리기: 중심 x, y, 반지름, 시작 각도, 끝 각도
+            context.arc(250, 250, 210, angle, angle + (Math.PI * 2 * (parseFloat(data[i].value)/100)));
+            context.lineTo(250, 250);
+            context.fill();
+
+            // 다음 조각을 그리기 위해 각도 업데이트
+            angle += Math.PI * 2 * (parseFloat(data[i].value)/100);
+        }
+    </script>
+</div>

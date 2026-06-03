@@ -1,0 +1,24 @@
+<div class="container" style="max-width: 600px; margin-top: 30px;">
+    <h2 style="text-align: center; margin-bottom: 30px; font-weight: bold;">
+        <span style="color: #0d6efd;"><%= tableName %></span> 데이터 생성
+    </h2>
+
+    <form action="/table/create_process" method="post">
+        <input type="hidden" name="tableName" value="<%= tableName %>">
+
+        <% for(let i = 0; i < columns.length; i++) { %>
+            <div class="mb-3">
+                <label class="form-label fw-bold">
+                    <%= columns[i].columnComment || columns[i].columnName %>
+                </label>
+                
+                <input type="text" class="form-control" name="<%= columns[i].columnName %>" placeholder="<%= columns[i].columnName %> 값을 입력하세요">
+            </div>
+        <% } %>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+            <button type="submit" class="btn btn-primary px-4">생성하기</button>
+            <a href="/table/view/<%= tableName %>" class="btn btn-secondary px-4">취소</a>
+        </div>
+    </form>
+</div>

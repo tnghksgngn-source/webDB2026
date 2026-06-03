@@ -1,0 +1,94 @@
+<div class="container">	
+    <script>
+        function displayFileName() {
+            var fileName = $("#file").val().split('\\').pop();
+            $(".upload-name").val(fileName);
+        }
+
+        function setCategory() {
+            var val = $("#id_main").val();
+            if(val) {
+                var parts = val.split('_');
+                $("#main_id").val(parts[0]);
+                $("#sub_id").val(parts[1]);
+            }
+        }
+    </script>
+	
+    <h2><%= mode === 'create' ? '상품 입력' : '상품 수정' %></h2>
+    
+    <form action="<%= mode === 'create' ? '/product/create_process' : '/product/update_process' %>" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+        
+        <% if (mode === 'update') { %>
+            <input type="hidden" name="prod_id" value="<%= product.prod_id %>">
+        <% } %>
+
+        <input type="hidden" name="main_id" id="main_id" value="<%= mode === 'update' ? product.main_id : (codes.length > 0 ? codes[0].main_id : '') %>">
+        <input type="hidden" name="sub_id" id="sub_id" value="<%= mode === 'update' ? product.sub_id : (codes.length > 0 ? codes[0].sub_id : '') %>">
+
+		<div class="mb-3">
+			<label class="form-label" for="id_main">카테고리</label> 
+            <select id="id_main" class="form-select" style="width:300px;" onchange="setCategory()">
+                <% for(let i = 0; i < codes.length; i++) { %>
+                    <option value="<%= codes[i].main_id %>_<%= codes[i].sub_id %>"
+                        <% if(mode === 'update' && product.main_id === codes[i].main_id && product.sub_id === codes[i].sub_id) { %> selected <% } %>>
+                        <%= codes[i].main_name %> : <%= codes[i].sub_name %>
+                    </option>
+                <% } %>
+            </select>
+		</div>
+        
+        <table>
+            <tr>
+                <td>
+                    <div class="mb-3">
+                        <label class="form-label" for="name">제품명</label> 
+                        <input class="form-control" type="text" name="name" style="width:300px;" value="<%= mode === 'update' ? product.name : '' %>" />
+                    </div>
+                </td>
+                <td width="30px"></td>
+                <td>
+                    <div class="mb-3">
+                        <label class="form-label" for="price">가격</label> 
+                        <input class="form-control" type="text" name="price" style="width:300px;" value="<%= mode === 'update' ? product.price : '' %>" />
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="mb-3">
+                        <label class="form-label" for="stock">재고</label> 
+                        <input class="form-control" type="text" name="stock" style="width:300px;" value="<%= mode === 'update' ? product.stock : '' %>" />
+                    </div>
+                </td>
+                <td width="30px"></td>
+                <td>
+                    <div class="mb-3">
+                        <label class="form-label" for="brand">브랜드</label> 
+                        <input class="form-control" type="text" name="brand" style="width:300px;" value="<%= mode === 'update' ? product.brand : '' %>" />
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="mb-3">
+                        <label class="form-label" for="supplier">공급자</label> 
+                        <input class="form-control" type="text" name="supplier" style="width:300px;" value="<%= mode === 'update' ? product.supplier : '' %>" />
+                    </div>
+                </td>
+                <td width="30px"></td>
+                <td></td>
+            </tr>
+        </table>
+
+        <div class="mb-3">
+            <input class="upload-name form-control d-inline-block" style="width:200px;" value="<%= mode === 'update' ? product.image : '' %>" disabled="disabled" placeholder="이미지파일">
+            <input type="file" id="file" name="image" class="form-control d-inline-block" style="width:300px;" onchange="displayFileName()">
+        </div>
+        
+        <button class="btn btn-outline-primary btn-sm" type="submit"><%= mode === 'create' ? '입력' : '수정' %></button>
+        &nbsp;&nbsp;&nbsp;
+        <a href="/product/view"><button class="btn btn-outline-primary btn-sm" type="button">제품목록 돌아가기</button></a>
+    
+  </form>
+</div>

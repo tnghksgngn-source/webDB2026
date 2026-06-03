@@ -1,0 +1,47 @@
+<div class="container" style="max-width: 1000px; margin-top: 20px;">
+    <h2 style="margin-bottom: 30px; font-weight: bold;"><%= tableName %> 자료 목록</h2>
+
+    <table class="table table-bordered table-hover" style="text-align: center; vertical-align: middle; background-color: white;">
+        <thead>
+            <tr>
+                <% for(let i = 0; i < columns.length; i++) { %>
+                    <th style="font-weight: 600;"><%= columns[i].columnComment || columns[i].columnName %></th>
+                <% } %>
+                <th></th>
+                <th></th>
+                <th></th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <% if (rows && rows.length > 0) { %>
+                <% for(let i = 0; i < rows.length; i++) { %>
+                    <tr>
+                        <% for(let j = 0; j < columns.length; j++) { %>
+                            <td><%= rows[i][columns[j].columnName] %></td>
+                        <% } %>
+                        
+                        <% var pkValue = rows[i][columns[0].columnName]; %>
+                        
+                        <td>
+                            <a href="/table/create/<%= tableName %>" style="text-decoration: none; color: #0d6efd;">생성</a>
+                        </td>
+                        <td>
+                            <a href="/table/update/<%= tableName %>/<%= pkValue %>" style="text-decoration: none; color: #0d6efd;">수정</a>
+                        </td>
+                        <td>
+                            <a href="/table/delete/<%= tableName %>/<%= pkValue %>" style="text-decoration: none; color: #0d6efd;" 
+                               onclick="return confirm('정말로 삭제하시겠습니까?');">삭제</a>
+                        </td>
+                    </tr>
+                <% } %>
+            <% } else { %>
+                <tr>
+                    <td colspan="<%= columns.length + 3 %>" style="padding: 30px;">
+                        조회된 데이터가 없습니다.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
